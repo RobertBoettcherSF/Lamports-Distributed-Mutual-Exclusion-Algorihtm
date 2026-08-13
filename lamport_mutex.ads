@@ -73,6 +73,10 @@ private
 
    type Request_Array is array (1 .. Max_Nodes) of Request_Record;
 
+   -- Named array types for Replies and Deferred
+   type Reply_Array is array (Node_Id) of Boolean;
+   type Deferred_Array is array (Node_Id) of Boolean;
+
    type Node_State is record
       Id              : Node_Id;
       Variant         : Algorithm_Variant;
@@ -83,10 +87,10 @@ private
       Queue_Size      : Natural := 0;
       
       -- Track replies received for the current request
-      Replies         : array (Node_Id) of Boolean := (others => False);
+      Replies         : Reply_Array := (others => False);
       
       -- Track deferred replies (Ricart-Agrawala specific)
-      Deferred        : array (Node_Id) of Boolean := (others => False);
+      Deferred        : Deferred_Array := (others => False);
       
       -- Status flags
       Is_Requesting   : Boolean := False;
